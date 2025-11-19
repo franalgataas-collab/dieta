@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de Alimentación Saludable</title>
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #FFC107;
+            --accent-color: #2196F3;
+            --light-color: #f9f9f9;
+            --dark-color: #333;
+            --breakfast-color: #FFEB3B;
+            --lunch-color: #4CAF50;
+            --snack-color: #FF9800;
+            --dinner-color: #2196F3;
+            --water-color: #03A9F4;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: var(--dark-color);
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+        
+        .calendar-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .month {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px;
+            width: 100%;
+            max-width: 380px;
+            margin-bottom: 20px;
+        }
+        
+        .month-header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: var(--primary-color);
+        }
+        
+        .calendar {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .calendar th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .calendar td {
+            border: 1px solid #ddd;
+            padding: 5px;
+            height: 100px;
+            vertical-align: top;
+            position: relative;
+            font-size: 0.8rem;
+        }
+        
+        .day-number {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .event {
+            margin-bottom: 2px;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+        }
+        
+        .breakfast {
+            background-color: var(--breakfast-color);
+        }
+        
+        .lunch {
+            background-color: var(--lunch-color);
+            color: white;
+        }
+        
+        .snack {
+            background-color: var(--snack-color);
+            color: white;
+        }
+        
+        .dinner {
+            background-color: var(--dinner-color);
+            color: white;
+        }
+        
+        .water {
+            background-color: var(--water-color);
+            color: white;
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+        }
+        
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            margin-right: 5px;
+            border-radius: 3px;
+        }
+        
+        .recommendations {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .recommendations h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .recommendations ul {
+            padding-left: 20px;
+        }
+        
+        .recommendations li {
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .calendar td {
+                height: 80px;
+                font-size: 0.7rem;
+            }
+            
+            .event {
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Calendario de Alimentación Saludable</h1>
+            <p class="subtitle">Plan de 3 meses para gastritis, hígado graso, anemia y control de peso</p>
+        </header>
+        
+        <div class="calendar-container" id="calendar-container">
+            <!-- Los meses se generarán con JavaScript -->
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color breakfast"></div>
+                <span>Desayuno</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color lunch"></div>
+                <span>Almuerzo</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color snack"></div>
+                <span>Merienda</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color dinner"></div>
+                <span>Cena</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color water"></div>
+                <span>Agua</span>
+            </div>
+        </div>
+        
+        <div class="recommendations">
+            <h2>Recomendaciones Generales</h2>
+            <ul>
+                <li>Beber al menos 8 vasos de agua al día, especialmente entre comidas</li>
+                <li>Evitar alimentos fritos, picantes y procesados</li>
+                <li>Priorizar verduras cocidas por la noche para mejor digestión</li>
+                <li>Consumir frutas entre comidas, no con alimentos principales</li>
+                <li>Incluir siempre una fuente de proteína magra en cada comida principal</li>
+                <li>Usar aceite de oliva en crudo para aderezar ensaladas</li>
+                <li>Masticar bien los alimentos y comer sin prisa</li>
+                <li>Evitar acostarse inmediatamente después de comer</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Funciones para generar el calendario
+        function generateCalendar() {
+            const container = document.getElementById('calendar-container');
+            const today = new Date();
+            
+            // Generar 3 meses consecutivos
+            for (let i = 0; i < 3; i++) {
+                const monthDate = new Date(today.getFullYear(), today.getMonth() + i, 1);
+                const monthElement = createMonthElement(monthDate);
+                container.appendChild(monthElement);
+            }
+        }
+        
+        function createMonthElement(date) {
+            const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                               "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+            
+            const monthDiv = document.createElement('div');
+            monthDiv.className = 'month';
+            
+            const monthHeader = document.createElement('div');
+            monthHeader.className = 'month-header';
+            monthHeader.innerHTML = `<h2>${monthNames[date.getMonth()]} ${date.getFullYear()}</h2>`;
+            monthDiv.appendChild(monthHeader);
+            
+            const calendarTable = document.createElement('table');
+            calendarTable.className = 'calendar';
+            
+            // Encabezados de días de la semana
+            const weekdays = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+            const headerRow = document.createElement('tr');
+            weekdays.forEach(day => {
+                const th = document.createElement('th');
+                th.textContent = day;
+                headerRow.appendChild(th);
+            });
+            calendarTable.appendChild(headerRow);
+            
+            // Días del mes
+            const firstDay = new Date(date.getFullYear(), date.getMonth(), 1);
+            const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0);
+            
+            // Crear matriz de días
+            const days = [];
+            let currentWeek = [];
+            
+            // Días vacíos al inicio
+            for (let i = 0; i < firstDay.getDay(); i++) {
+                currentWeek.push(null);
+            }
+            
+            // Días del mes
+            for (let day = 1; day <= lastDay.getDate(); day++) {
+                currentWeek.push(day);
+                
+                if (currentWeek.length === 7) {
+                    days.push([...currentWeek]);
+                    currentWeek = [];
+                }
+            }
+            
+            // Días vacíos al final
+            if (currentWeek.length > 0) {
+                while (currentWeek.length < 7) {
+                    currentWeek.push(null);
+                }
+                days.push(currentWeek);
+            }
+            
+            // Crear filas de la tabla
+            days.forEach(week => {
+                const row = document.createElement('tr');
+                
+                week.forEach(day => {
+                    const cell = document.createElement('td');
+                    
+                    if (day) {
+                        const dayNumber = document.createElement('span');
+                        dayNumber.className = 'day-number';
+                        dayNumber.textContent = day;
+                        cell.appendChild(dayNumber);
+                        
+                        // Agregar eventos/horarios
+                        addEventsToDay(cell, day);
+                    }
+                    
+                    row.appendChild(cell);
+                });
+                
+                calendarTable.appendChild(row);
+            });
+            
+            monthDiv.appendChild(calendarTable);
+            return monthDiv;
+        }
+        
+        function addEventsToDay(cell, day) {
+            // Horarios fijos para cada día
+            const events = [
+                { time: "7:00", type: "breakfast", text: "Desayuno" },
+                { time: "8:00", type: "water", text: "Agua" },
+                { time: "10:00", type: "water", text: "Agua" },
+                { time: "12:00", type: "water", text: "Agua" },
+                { time: "13:00", type: "lunch", text: "Almuerzo" },
+                { time: "15:00", type: "water", text: "Agua" },
+                { time: "16:30", type: "snack", text: "Merienda" },
+                { time: "17:00", type: "water", text: "Agua" },
+                { time: "20:00", type: "water", text: "Agua" },
+                { time: "20:30", type: "dinner", text: "Cena" }
+            ];
+            
+            events.forEach(event => {
+                const eventElement = document.createElement('div');
+                eventElement.className = `event ${event.type}`;
+                eventElement.textContent = `${event.time} - ${event.text}`;
+                cell.appendChild(eventElement);
+            });
+            
+            // Agregar recomendaciones específicas según el día
+            addDailyRecommendation(cell, day);
+        }
+        
+        function addDailyRecommendation(cell, day) {
+            const recommendations = [
+                "Prioriza verduras cocidas en la cena",
+                "Incluye una fruta rica en Vitamina C con el almuerzo",
+                "Toma una infusión de boldo después de comer",
+                "Evita combinar frutas con alimentos principales",
+                "Incluye pescado en una de las comidas",
+                "Prefiere cocciones al vapor o al horno",
+                "Añade una cucharada de aceite de oliva a la ensalada"
+            ];
+            
+            // Usar el día para seleccionar una recomendación (ciclo)
+            const recommendationIndex = day % recommendations.length;
+            const recElement = document.createElement('div');
+            recElement.className = 'event';
+            recElement.style.backgroundColor = '#9C27B0';
+            recElement.style.color = 'white';
+            recElement.textContent = `💡 ${recommendations[recommendationIndex]}`;
+            cell.appendChild(recElement);
+        }
+        
+        // Generar el calendario cuando se carga la página
+        document.addEventListener('DOMContentLoaded', generateCalendar);
+    </script>
+</body>
+</html>
